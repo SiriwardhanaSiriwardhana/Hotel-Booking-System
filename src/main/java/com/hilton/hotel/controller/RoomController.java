@@ -45,4 +45,13 @@ public class RoomController {
 
     }
 
+    @PutMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<RoomResponse> createRoom(@Valid @RequestBody CreateRoomRequest request
+    , @PathVariable Long id) {
+        Room room = roomService.updateRoom(id, request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(RoomResponse.from(room));
+
+    }
+
 }

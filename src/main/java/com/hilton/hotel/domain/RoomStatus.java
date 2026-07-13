@@ -1,5 +1,5 @@
 package com.hilton.hotel.domain;
 
 public enum RoomStatus {
-    AVAILABLE
+    AVAILABLE,MAINTENANCE,DEACTIVATED
 }
