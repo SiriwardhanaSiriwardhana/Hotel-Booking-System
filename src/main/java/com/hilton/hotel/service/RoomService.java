@@ -2,6 +2,8 @@ package com.hilton.hotel.service;
 
 import com.hilton.hotel.domain.Room;
 
+import com.hilton.hotel.dto.CreateRoomRequest;
+import com.hilton.hotel.exception.DuplicateResourceException;
 import com.hilton.hotel.exception.ResourceNotFoundException;
 import com.hilton.hotel.repository.RoomRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +28,27 @@ public class RoomService {
     public Room getById(Long id) {
         return roomRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found with id - " + id));
+    }
+
+    @Transactional
+    public Room createRoom(CreateRoomRequest request) {
+        if (roomRepository.existsByRoomNumber(request.getRoomNumber())) {
+            throw new DuplicateResourceException(
+                    "Room Number already exists with " + request.getRoomNumber()
+            );
+        }
+
+        Room room = Room.builder()
+                .roomNumber(request.getRoomNumber())
+                .type(request.getType())
+                .pricePerNight(request.getPricePerNight())
+                .capacity(request.getCapacity())
+                .description(request.getDescription())
+                .build();
+        room = roomRepository.save(room);
+        log.info("Created Room No - {} | Type - {} ", room.getRoomNumber(), room.getType());
+
+        return room;
     }
 
 }
