@@ -1,4 +1,5 @@
-﻿package com.hilton.hotel.domain;
+package com.hilton.hotel.domain;
 
 public enum RoomStatus {
+    AVAILABLE
 }
