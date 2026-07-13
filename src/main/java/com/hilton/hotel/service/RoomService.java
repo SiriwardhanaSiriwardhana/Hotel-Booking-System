@@ -51,16 +51,4 @@ public class RoomService {
         return room;
     }
 
-    public Room updateRoom(Long id, CreateRoomRequest request) {
-
-        Room room = roomRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Room with ID" + id + "Not Found"));
-
-        room.setRoomNumber(request.getRoomNumber());
-        room.setCapacity(request.getCapacity());
-        room.setType(request.getType());
-        room.setDescription(request.getDescription());
-        return roomRepository.save(room);
-    }
-
 }
